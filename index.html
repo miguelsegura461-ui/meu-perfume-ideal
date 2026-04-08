@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Guia de Perfume Ideal</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; width: 100%; }
+        h1 { color: #333; text-align: center; }
+        .question { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        select, button { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+        button { background-color: #5c67f2; color: white; border: none; cursor: pointer; margin-top: 10px; }
+        button:hover { background-color: #4a54e1; }
+        #resultado { margin-top: 20px; padding: 15px; border-radius: 5px; display: none; text-align: center; background: #eef2ff; border: 1px solid #d1d5db; }
+        .nome-perfume { font-weight: bold; color: #5c67f2; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Ache seu Perfume 💎</h1>
+    
+    <div class="question">
+        <label>Qual tipo de fragrância você prefere?</label>
+        <select id="estilo">
+            <option value="doce">Doces e Intensos</option>
+            <option value="fresco">Frescos e Cítricos</option>
+            <option value="madeira">Amadeirados e Fortes</option>
+            <option value="floral">Florais e Delicados</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <label>Para qual ocasião?</label>
+        <select id="ocasiao">
+            <option value="dia">Dia a dia / Trabalho</option>
+            <option value="noite">Noite / Encontros</option>
+        </select>
+    </div>
+
+    <button onclick="recomendarPerfume()">Descobrir meu perfume</button>
+
+    <div id="resultado">
+        <p>O perfume ideal para você é:</p>
+        <div class="nome-perfume" id="perfume-nome"></div>
+        <p id="perfume-desc" style="font-size: 0.9rem; margin-top: 10px;"></p>
+    </div>
+</div>
+
+<script>
+    // Base de dados simples (Matriz)
+    const perfumes = [
+        { nome: "Bleu de Chanel", estilo: "fresco", ocasiao: "dia", desc: "Elegante, cítrico e marcante." },
+        { nome: "La Vie Est Belle", estilo: "doce", ocasiao: "dia", desc: "Feminino, doce e muito popular." },
+        { nome: "Sauvage Dior", estilo: "madeira", ocasiao: "noite", desc: "Forte, sedutor e amadeirado." },
+        { nome: "Good Girl", estilo: "doce", ocasiao: "noite", desc: "Sensual, intenso e perfeito para festas." },
+        { nome: "CK One", estilo: "fresco", ocasiao: "dia", desc: "Leve, unissex e refrescante." },
+        { nome: "Acqua di Gio", estilo: "fresco", ocasiao: "dia", desc: "O frescor do mar em um frasco." },
+        { nome: "Terre d'Hermès", estilo: "madeira", ocasiao: "dia", desc: "Amadeirado terroso e muito sofisticado." },
+        { nome: "J'adore", estilo: "floral", ocasiao: "dia", desc: "Um buquê floral clássico e luxuoso." }
+    ];
+
+    function recomendarPerfume() {
+        const estiloSelecionado = document.getElementById('estilo').value;
+        const ocasiaoSelecionada = document.getElementById('ocasiao').value;
+
+        // Lógica de "IA" simplificada: Filtra o objeto que bate com as escolhas
+        const sugestao = perfumes.find(p => p.estilo === estiloSelecionado && p.ocasiao === ocasiaoSelecionada) 
+                        || perfumes[0]; // Caso não ache, entrega um padrão
+
+        // Mostrar resultado
+        document.getElementById('resultado').style.display = 'block';
+        document.getElementById('perfume-nome').innerText = sugestao.nome;
+        document.getElementById('perfume-desc').innerText = sugestao.desc;
+    }
+</script>
+
+</body>
+</html>
